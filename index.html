@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоМастер | Профессиональный автосервис и шиномонтаж</title>
+    <style>
+        /* === ПЕРЕМЕННЫЕ И СБРОС === */
+        :root {
+            --bg-dark: #121214;
+            --bg-card: #1e1e24;
+            --bg-card-hover: #2a2a32;
+            --accent: #FF9F1C;
+            --accent-hover: #e68a00;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b0;
+            --border: #2d2d35;
+            --success: #2ecc71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === ОБЩИЕ СТИЛИ === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background-color: var(--accent);
+            color: #121214;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 159, 28, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: #121214;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-main);
+        }
+
+        h2 span {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* === ШАПКА === */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(18, 18, 20, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .work-hours {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* === ГЛАВНЫЙ ЭКРАН (HERO) === */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255, 159, 28, 0.08) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .benefits {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+        }
+
+        /* === УСЛУГИ И ЦЕНЫ === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 159, 28, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .service-price span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* === КАЛЬКУЛЯТОР === */
+        .calculator-section {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .calc-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-label {
+            flex: 1;
+            padding: 16px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .radio-label:hover {
+            border-color: var(--text-muted);
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + .radio-label {
+            border-color: var(--accent);
+            background-color: rgba(255, 159, 28, 0.1);
+            color: var(--accent);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--text-muted);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checkbox-label.checked {
+            border-color: var(--accent);
+            background-color: rgba(255, 159, 28, 0.05);
+        }
+
+        .calc-result {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .result-title {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .result-price {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .result-price span {
+            font-size: 20px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .selected-list {
+            list-style: none;
+            margin-bottom: 24px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .selected-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .selected-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* === ПОДВАЛ (КОНТАКТЫ) === */
+        footer {
+            background-color: #0d0d0f;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 12px;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* === УВЕДОМЛЕНИЕ === */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--success);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .benefits { flex-direction: column; gap: 16px; align-items: center; }
+            .header-info { display: none; } /* Скрываем часы в шапке на мобильных, они есть в подвале */
+            .calc-wrapper { grid-template-columns: 1fr; }
+            .checkbox-group { grid-template-columns: 1fr; }
+            .calc-result { position: static; }
+            h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                Авто<span>Мастер</span>
+            </a>
+            <div class="header-info">
+                <div class="work-hours">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Пн-Вс: 09:00 – 21:00
+                </div>
+                <a href="#calculator" class="btn">Записаться</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container">
+            <h1>Профессиональный ремонт<br>и <span>шиномонтаж</span> без очередей</h1>
+            <p>Гарантия на все виды работ, прозрачные цены без скрытых доплат и современное оборудование. Вернём ваш автомобиль на дорогу быстро и безопасно.</p>
+            
+            <div class="benefits">
+                <div class="benefit-item">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Гарантия 1 год
+                </div>
+                <div class="benefit-item">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Честные цены
+                </div>
+                <div class="benefit-item">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Запись без очереди
+                </div>
+            </div>
+
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ВАШ TELEGRAM -->
+            <a href="https://t.me/your_telegram_username" target="_blank" class="btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/></svg>
+                Написать в Telegram
+            </a>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ И ЦЕНЫ -->
+    <section id="services">
+        <div class="container">
+            <h2>Наши <span>услуги и цены</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <h3>Компьютерная диагностика</h3>
+                    <p>Полная проверка всех электронных систем автомобиля сканером.</p>
+                    <div class="service-price">1 500 ₽ <span>/ авто</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+                    </div>
+                    <h3>Замена масла и фильтров</h3>
+                    <p>Экспресс-замена моторного масла, масляного, воздушного и салонного фильтров.</p>
+                    <div class="service-price">2 500 ₽ <span>/ работа</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+                    </div>
+                    <h3>Шиномонтаж R16-R18</h3>
+                    <p>Снятие/установка, балансировка, правка дисков. Сезонное хранение шин.</p>
+                    <div class="service-price">2 000 ₽ <span>/ 4 колеса</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <h3>Ремонт ходовой части</h3>
+                    <p>Замена амортизаторов, рычагов, шаровых опор, ступичных подшипников.</p>
+                    <div class="service-price">от 3 000 ₽ <span>/ ось</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>Заправка и чистка кондиционера</h3>
+                    <p>Диагностика герметичности, вакуумирование и заправка фреоном.</p>
+                    <div class="service-price">1 500 ₽ <span>/ услуга</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Тормозная система</h3>
+                    <p>Замена тормозных колодок, дисков, прокачка тормозной системы.</p>
+                    <div class="service-price">2 500 ₽ <span>/ ось</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2>Рассчитайте <span>стоимость</span> онлайн</h2>
+            <div class="calc-wrapper">
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label>Тип автомобиля:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="car-sedan" name="car-type" value="sedan" checked>
+                            <label for="car-sedan" class="radio-label">Легковой</label>
+                            
+                            <input type="radio" id="car-suv" name="car-type" value="suv">
+                            <label for="car-suv" class="radio-label">Кроссовер / Внедорожник</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Выберите необходимые услуги:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Компьютерная диагностика" data-price="1500">
+                                Диагностика (1 500 ₽)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Замена масла и фильтров" data-price="2500">
+                                Замена масла (2 500 ₽)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Шиномонтаж R16-R18" data-price="2000">
+                                Шиномонтаж (2 000 ₽)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Ремонт ходовой части" data-price="3000">
+                                Ремонт ходовой (3 000 ₽)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Обслуживание кондиционера" data-price="1500">
+                                Кондиционер (1 500 ₽)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="service-check" data-name="Тормозная система" data-price="2500">
+                                Тормозная система (2 500 ₽)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div class="result-title">Примерная стоимость:</div>
+                    <div class="result-price" id="total-price">0 <span>₽</span></div>
+                    
+                    <ul class="selected-list" id="selected-list">
+                        <li>Выберите услуги для расчёта</li>
+                    </ul>
+
+                    <button class="btn" id="copy-btn" style="width: 100%;" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                        Отправить расчёт мастеру
+                    </button>
+                    <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 12px;">
+                        Нажатие скопирует список услуг в буфер обмена для отправки в Telegram или WhatsApp
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>АвтоМастер</h4>
+                    <p>Профессиональный подход к ремонту вашего автомобиля. Мы ценим ваше время и деньги.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <!-- ЗАМЕНИТЕ НА ВАШ АДРЕС -->
+                        <span>г. Москва, ул. Примерная, д. 10, стр. 2</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <!-- ЗАМЕНИТЕ НА ВАШ ТЕЛЕФОН -->
+                        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+                        <!-- ЗАМЕНИТЕ НА ВАШ TELEGRAM -->
+                        <a href="https://t.me/your_telegram_username" target="_blank">@your_telegram_username</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Режим работы</h4>
+                    <p>Понедельник – Пятница: 09:00 – 21:00</p>
+                    <p>Суббота – Воскресенье: 10:00 – 20:00</p>
+                    <p style="margin-top: 10px; color: var(--accent);">Без обеда и выходных</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2024 АвтоМастер. Все права защищены. Цены являются ориентировочными.
+            </div>
+        </div>
+    </footer>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Расчёт скопирован в буфер обмена!
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // === ЛОГИКА КАЛЬКУЛЯТОРА ===
+        const checkboxes = document.querySelectorAll('.service-check');
+        const carTypeRadios = document.querySelectorAll('input[name="car-type"]');
+        const totalPriceEl = document.getElementById('total-price');
+        const selectedListEl = document.getElementById('selected-list');
+        const copyBtn = document.getElementById('copy-btn');
+
+        function calculateTotal() {
+            let total = 0;
+            let selectedServices = [];
+            let carType = document.querySelector('input[name="car-type"]:checked').value;
+            let carTypeName = carType === 'sedan' ? 'Легковой' : 'Кроссовер / Внедорожник';
+            
+            // Коэффициент для кроссоверов (например, +30% к стоимости работ)
+            let multiplier = carType === 'suv' ? 1.3 : 1.0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    // Добавляем визуальный класс для выделенного чекбокса
+                    cb.parentElement.classList.add('checked');
+                    
+                    let price = parseInt(cb.getAttribute('data-price'));
+                    let name = cb.getAttribute('data-name');
+                    
+                    // Считаем цену с учетом типа авто
+                    let finalPrice = Math.round(price * multiplier);
+                    total += finalPrice;
+                    
+                    selectedServices.push(`${name} — ${finalPrice.toLocaleString('ru-RU')} ₽`);
+                } else {
+                    cb.parentElement.classList.remove('checked');
+                }
+            });
+
+            // Обновляем отображение цены
+            totalPriceEl.innerHTML = `${total.toLocaleString('ru-RU')} <span>₽</span>`;
+
+            // Обновляем список выбранных услуг
+            if (selectedServices.length > 0) {
+                selectedListEl.innerHTML = `<li style="color: var(--text-main); font-weight: 600; border-bottom: 2px solid var(--border); margin-bottom: 8px;">Авто: ${carTypeName}</li>` + 
+                    selectedServices.map(service => `<li><span>${service.split('—')[0]}</span> <span>${service.split('—')[1]}</span></li>`).join('');
+                copyBtn.disabled = false;
+                copyBtn.style.opacity = '1';
+            } else {
+                selectedListEl.innerHTML = '<li>Выберите услуги для расчёта</li>';
+                copyBtn.disabled = true;
+                copyBtn.style.opacity = '0.5';
+            }
+        }
+
+        // Слушатели событий для пересчета
+        checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+        carTypeRadios.forEach(radio => radio.addEventListener('change', calculateTotal));
+
+        // === ЛОГИКА КОПИРОВАНИЯ В БУФЕР ===
+        copyBtn.addEventListener('click', () => {
+            let carType = document.querySelector('input[name="car-type"]:checked').value;
+            let carTypeName = carType === 'sedan' ? 'Легковой' : 'Кроссовер / Внедорожник';
+            let total = totalPriceEl.textContent.trim();
+            
+            let servicesText = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    let price = Math.round(parseInt(cb.getAttribute('data-price')) * (carType === 'suv' ? 1.3 : 1.0));
+                    servicesText.push(`- ${cb.getAttribute('data-name')} (${price.toLocaleString('ru-RU')} ₽)`);
+                }
+            });
+
+            // Формируем текст для отправки
+            let message = `Здравствуйте! Хочу записаться на обслуживание.\n\n🚗 Тип авто: ${carTypeName}\n\n🔧 Необходимые услуги:\n${servicesText.join('\n')}\n\n💰 Примерная стоимость: ${total}\n\nПодтвердите, пожалуйста, возможность записи.`;
+
+            // Копируем в буфер обмена
+            navigator.clipboard.writeText(message).then(() => {
+                showToast();
+            }).catch(err => {
+                // Fallback для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = message;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    alert('Не удалось скопировать. Пожалуйста, сделайте скриншот расчёта.');
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Инициализация при загрузке
+        calculateTotal();
+    </script>
+</body>
+</html>
